@@ -42,15 +42,23 @@
             txtMarca = new TextBox();
             txtQtdMinima = new TextBox();
             panel2 = new Panel();
+            btnAlterar = new Button();
+            label1 = new Label();
+            mkdData = new MaskedTextBox();
             btnCadastrar = new Button();
+            panel3 = new Panel();
+            txtExcluir = new TextBox();
+            btnExcluir = new Button();
+            btnVoltar = new Button();
             ((System.ComponentModel.ISupportInitialize)dgvListar).BeginInit();
             panel1.SuspendLayout();
             panel2.SuspendLayout();
+            panel3.SuspendLayout();
             SuspendLayout();
             // 
             // btnListar
             // 
-            btnListar.Location = new Point(635, 239);
+            btnListar.Location = new Point(1000, 469);
             btnListar.Name = "btnListar";
             btnListar.Size = new Size(75, 23);
             btnListar.TabIndex = 0;
@@ -60,12 +68,14 @@
             // 
             // dgvListar
             // 
+            dgvListar.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
             dgvListar.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dgvListar.Dock = DockStyle.Bottom;
-            dgvListar.Location = new Point(0, 300);
+            dgvListar.Location = new Point(0, 519);
             dgvListar.Name = "dgvListar";
-            dgvListar.Size = new Size(800, 150);
+            dgvListar.Size = new Size(1126, 150);
             dgvListar.TabIndex = 1;
+            dgvListar.CellClick += dgvListar_CellClick;
             // 
             // txtBuscarId
             // 
@@ -92,7 +102,7 @@
             panel1.BackColor = SystemColors.ControlDark;
             panel1.Controls.Add(txtBuscarId);
             panel1.Controls.Add(btnBuscar);
-            panel1.Location = new Point(620, 95);
+            panel1.Location = new Point(69, 155);
             panel1.Name = "panel1";
             panel1.Size = new Size(180, 109);
             panel1.TabIndex = 4;
@@ -107,23 +117,25 @@
             // 
             // txtLargura
             // 
-            txtLargura.Location = new Point(42, 62);
+            txtLargura.Location = new Point(42, 75);
             txtLargura.Name = "txtLargura";
             txtLargura.PlaceholderText = "Largura da tela (Centímetro)";
             txtLargura.Size = new Size(156, 23);
             txtLargura.TabIndex = 6;
+            txtLargura.TextChanged += txtLargura_TextChanged;
             // 
             // txtComprimento
             // 
-            txtComprimento.Location = new Point(42, 106);
+            txtComprimento.Location = new Point(42, 120);
             txtComprimento.Name = "txtComprimento";
             txtComprimento.PlaceholderText = "Comprimento da Tela (Centímetro)";
             txtComprimento.Size = new Size(197, 23);
             txtComprimento.TabIndex = 7;
+            txtComprimento.TextChanged += txtComprimento_TextChanged;
             // 
             // txtCor
             // 
-            txtCor.Location = new Point(42, 153);
+            txtCor.Location = new Point(42, 166);
             txtCor.Name = "txtCor";
             txtCor.PlaceholderText = "Cor do Aparelho";
             txtCor.Size = new Size(102, 23);
@@ -131,19 +143,21 @@
             // 
             // txtValor
             // 
-            txtValor.Location = new Point(290, 62);
+            txtValor.Location = new Point(290, 75);
             txtValor.Name = "txtValor";
             txtValor.PlaceholderText = "Valor Ex.: 1590.90";
             txtValor.Size = new Size(100, 23);
             txtValor.TabIndex = 9;
+            txtValor.TextChanged += txtValor_TextChanged;
             // 
             // txtQtdEstoque
             // 
-            txtQtdEstoque.Location = new Point(290, 106);
+            txtQtdEstoque.Location = new Point(290, 120);
             txtQtdEstoque.Name = "txtQtdEstoque";
             txtQtdEstoque.PlaceholderText = "Quantidade em Estoque";
             txtQtdEstoque.Size = new Size(133, 23);
             txtQtdEstoque.TabIndex = 10;
+            txtQtdEstoque.TextChanged += txtQtdEstoque_TextChanged;
             // 
             // txtMarca
             // 
@@ -155,14 +169,19 @@
             // 
             // txtQtdMinima
             // 
-            txtQtdMinima.Location = new Point(290, 153);
+            txtQtdMinima.Location = new Point(290, 165);
             txtQtdMinima.Name = "txtQtdMinima";
             txtQtdMinima.PlaceholderText = "Quantidade Mínima";
             txtQtdMinima.Size = new Size(117, 23);
             txtQtdMinima.TabIndex = 11;
+            txtQtdMinima.TextChanged += txtQtdMinima_TextChanged;
             // 
             // panel2
             // 
+            panel2.BackColor = SystemColors.ControlDark;
+            panel2.Controls.Add(btnAlterar);
+            panel2.Controls.Add(label1);
+            panel2.Controls.Add(mkdData);
             panel2.Controls.Add(btnCadastrar);
             panel2.Controls.Add(txtTipo);
             panel2.Controls.Add(txtQtdMinima);
@@ -172,14 +191,42 @@
             panel2.Controls.Add(txtMarca);
             panel2.Controls.Add(txtCor);
             panel2.Controls.Add(txtValor);
-            panel2.Location = new Point(87, 42);
+            panel2.Location = new Point(354, 134);
             panel2.Name = "panel2";
-            panel2.Size = new Size(451, 239);
+            panel2.Size = new Size(451, 277);
             panel2.TabIndex = 12;
+            // 
+            // btnAlterar
+            // 
+            btnAlterar.Enabled = false;
+            btnAlterar.Location = new Point(67, 237);
+            btnAlterar.Name = "btnAlterar";
+            btnAlterar.Size = new Size(75, 23);
+            btnAlterar.TabIndex = 15;
+            btnAlterar.Text = "Alterar";
+            btnAlterar.UseVisualStyleBackColor = true;
+            btnAlterar.Click += btnAlterar_Click;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(290, 198);
+            label1.Name = "label1";
+            label1.Size = new Size(97, 15);
+            label1.TabIndex = 14;
+            label1.Text = "Data de Cadastro";
+            // 
+            // mkdData
+            // 
+            mkdData.Location = new Point(290, 216);
+            mkdData.Mask = "0000/00/00";
+            mkdData.Name = "mkdData";
+            mkdData.Size = new Size(117, 23);
+            mkdData.TabIndex = 13;
             // 
             // btnCadastrar
             // 
-            btnCadastrar.Location = new Point(202, 197);
+            btnCadastrar.Location = new Point(164, 235);
             btnCadastrar.Name = "btnCadastrar";
             btnCadastrar.Size = new Size(75, 23);
             btnCadastrar.TabIndex = 12;
@@ -187,11 +234,53 @@
             btnCadastrar.UseVisualStyleBackColor = true;
             btnCadastrar.Click += btnCadastrar_Click;
             // 
+            // panel3
+            // 
+            panel3.BackColor = SystemColors.ControlDark;
+            panel3.Controls.Add(txtExcluir);
+            panel3.Controls.Add(btnExcluir);
+            panel3.Location = new Point(896, 155);
+            panel3.Name = "panel3";
+            panel3.Size = new Size(180, 109);
+            panel3.TabIndex = 5;
+            // 
+            // txtExcluir
+            // 
+            txtExcluir.Anchor = AnchorStyles.Top;
+            txtExcluir.Location = new Point(41, 29);
+            txtExcluir.Name = "txtExcluir";
+            txtExcluir.PlaceholderText = "Excluir por Id";
+            txtExcluir.Size = new Size(103, 23);
+            txtExcluir.TabIndex = 2;
+            // 
+            // btnExcluir
+            // 
+            btnExcluir.Anchor = AnchorStyles.Top;
+            btnExcluir.Location = new Point(56, 74);
+            btnExcluir.Name = "btnExcluir";
+            btnExcluir.Size = new Size(75, 23);
+            btnExcluir.TabIndex = 3;
+            btnExcluir.Text = "Excluir";
+            btnExcluir.UseVisualStyleBackColor = true;
+            btnExcluir.Click += btnExcluir_Click;
+            // 
+            // btnVoltar
+            // 
+            btnVoltar.Location = new Point(962, 28);
+            btnVoltar.Name = "btnVoltar";
+            btnVoltar.Size = new Size(103, 34);
+            btnVoltar.TabIndex = 13;
+            btnVoltar.Text = "Voltar";
+            btnVoltar.UseVisualStyleBackColor = true;
+            btnVoltar.Click += btnVoltar_Click;
+            // 
             // F_CadAparelhos
             // 
             AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(800, 450);
+            ClientSize = new Size(1126, 669);
+            Controls.Add(btnVoltar);
+            Controls.Add(panel3);
             Controls.Add(panel2);
             Controls.Add(panel1);
             Controls.Add(dgvListar);
@@ -203,6 +292,8 @@
             panel1.PerformLayout();
             panel2.ResumeLayout(false);
             panel2.PerformLayout();
+            panel3.ResumeLayout(false);
+            panel3.PerformLayout();
             ResumeLayout(false);
         }
 
@@ -224,5 +315,12 @@
         private TextBox txtQtdMinima;
         private Panel panel2;
         private Button btnCadastrar;
+        private MaskedTextBox mkdData;
+        private Label label1;
+        private Button btnAlterar;
+        private Panel panel3;
+        private TextBox txtExcluir;
+        private Button btnExcluir;
+        private Button btnVoltar;
     }
 }
